@@ -1,0 +1,23 @@
+.site-header {
+  position: relative;
+  z-index: 5;
+  width: 100%;
+  line-height: 0;
+  overflow: hidden;
+  height: clamp(71px, 11.8vw, 151px);
+  pointer-events: none;
+  user-select: none;
+}
+
+.site-header-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 42%;
+  filter: drop-shadow(0 8px 28px rgba(0, 0, 0, 0.55));
+}
+
+@media (max-width: 600px) {
+  .site-header { height: clamp(65px, 19.1vw, 106px); }
+}

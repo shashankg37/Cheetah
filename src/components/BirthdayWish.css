@@ -1,0 +1,22 @@
+.birthday-wish {
+  position: relative;
+  z-index: 5;
+  min-height: 90svh;
+  display: grid;
+  place-items: center;
+  padding: 32px 10vw;
+  text-align: center;
+}
+
+.birthday-wish-line {
+  max-width: 42ch;
+  margin: 0;
+  color: #ffe3a0;
+  font-family: 'Outfit', Georgia, serif;
+  font-size: clamp(1.35rem, 3.2vw, 2.6rem);
+  font-weight: 500;
+  line-height: 1.16;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+  text-shadow: 0 4px 28px rgba(243, 201, 107, 0.24);
+}

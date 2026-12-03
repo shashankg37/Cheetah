@@ -1,0 +1,197 @@
+.bday-card-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(2, 3, 8, 0.74);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  animation: overlayFadeIn 0.35s ease forwards;
+}
+
+.bday-card {
+  position: relative;
+  width: min(94vw, 960px);
+  aspect-ratio: 16 / 10;
+  max-height: min(88vh, 740px);
+  border-radius: 22px;
+  padding: clamp(16px, 3vw, 28px);
+  background-color: #fff7f8;
+  background-image:
+    radial-gradient(ellipse 70% 55% at 15% 18%, rgba(249, 206, 217, 0.58) 0%, transparent 70%),
+    radial-gradient(ellipse 65% 55% at 88% 82%, rgba(246, 198, 212, 0.55) 0%, transparent 72%),
+    radial-gradient(ellipse 55% 45% at 80% 14%, rgba(252, 224, 232, 0.48) 0%, transparent 68%),
+    radial-gradient(ellipse 60% 50% at 18% 85%, rgba(251, 214, 224, 0.45) 0%, transparent 70%),
+    linear-gradient(160deg, #fffafa 0%, #fff1f4 55%, #fde9ee 100%);
+  box-shadow:
+    0 30px 80px rgba(0, 0, 0, 0.72),
+    0 0 0 1px rgba(212, 175, 118, 0.35),
+    inset 0 0 40px rgba(255, 255, 255, 0.65);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  animation: cardPopIn 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Inner framed paper sheet */
+.bday-card-inner {
+  position: relative;
+  flex: 1;
+  border-radius: 10px;
+  border: 1px solid rgba(186, 146, 86, 0.28);
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.52) 0%,
+    rgba(255, 248, 250, 0.36) 100%
+  );
+  box-shadow:
+    0 6px 24px rgba(176, 120, 132, 0.08),
+    inset 0 0 0 4px rgba(255, 255, 255, 0.45);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(20px, 4vw, 38px);
+}
+
+/* Close button */
+.bday-card-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 5;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid rgba(180, 140, 82, 0.35);
+  background: rgba(255, 250, 251, 0.85);
+  color: #8c6b3f;
+  font-size: 18px;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease,
+    color 0.2s ease;
+}
+
+.bday-card-close:hover {
+  background: #ffffff;
+  color: #5c4220;
+  transform: scale(1.06);
+}
+
+/* Botanical gold corner flourishes */
+.bday-corner-floral {
+  position: absolute;
+  width: clamp(64px, 12vw, 104px);
+  height: auto;
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0.9;
+}
+
+.bday-corner-floral--tl {
+  top: -4px;
+  left: -4px;
+}
+
+.bday-corner-floral--tr {
+  top: -4px;
+  right: -4px;
+  transform: scaleX(-1);
+}
+
+.bday-corner-floral--bl {
+  bottom: -4px;
+  left: -4px;
+  transform: scaleY(-1);
+}
+
+.bday-corner-floral--br {
+  bottom: -4px;
+  right: -4px;
+  transform: scale(-1, -1);
+}
+
+/* Sparkle specks */
+.bday-sparkles {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Reserved empty area for text to be added later */
+.bday-card-body {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.bday-card-message {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: min(100%, 680px);
+  max-height: 100%;
+  overflow: hidden;
+  padding: 10px 18px;
+  color: #5e4937;
+  font: 500 clamp(17px, 2vw, 21px) / 1.42 Georgia, 'Times New Roman', serif;
+  text-align: center;
+}
+
+.bday-card-message h2 { margin: 3px 0 12px; color: #9b5970; font: 600 clamp(28px, 4vw, 40px) / 1.05 Georgia, 'Times New Roman', serif; }
+.bday-card-message p { max-width: 620px; margin: 4px 0; }
+.bday-message-sparkle { color: #c9a25e; font-size: 22px; }
+.bday-message-signoff { margin-top: 9px; color: #9b5970; font-size: .94em; font-style: italic; }
+
+@media (max-width: 540px) {
+  .bday-card { width: 94vw; height: min(78vh, 650px); aspect-ratio: auto; max-height: 78vh; }
+  .bday-card-inner { padding: 14px; }
+  .bday-card-message { padding: 8px 10px; font-size: clamp(16px, 4.2vw, 19px); line-height: 1.36; }
+  .bday-card-message h2 { margin-bottom: 9px; font-size: clamp(23px, 6vw, 31px); }
+}
+
+@keyframes overlayFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes cardPopIn {
+  0% {
+    opacity: 0;
+    transform: translateY(18px) scale(0.9);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bday-card-overlay,
+  .bday-card {
+    animation: none;
+  }
+}
