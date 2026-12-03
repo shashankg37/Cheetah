@@ -1,4 +1,5 @@
 import { Suspense, lazy, useEffect, useState } from 'react'
+import { Analytics } from '@vercel/analytics/react'
 import Header from './components/Header'
 import LandingHero from './components/LandingHero'
 import BirthdayTitle from './components/BirthdayTitle'
@@ -56,6 +57,7 @@ function App() {
           <Footer />
         </>
       )}
+      <Analytics />
     </main>
   )
 }
